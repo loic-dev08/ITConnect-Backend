@@ -12,6 +12,8 @@ const User = sequelize.define('User', {
   role:       { type: DataTypes.ENUM('particulier','entreprise','professionnel','admin'),
                 allowNull: false, defaultValue: 'particulier' },
   ville:      { type: DataTypes.STRING(100), allowNull: true, defaultValue: null },
+  consentAt:      { type: DataTypes.DATE,       allowNull: true, field: 'consent_at' },
+  consentVersion: { type: DataTypes.STRING(20), allowNull: true, field: 'consent_version' },
 }, {
   tableName: 'utilisateurs',
   timestamps: true,

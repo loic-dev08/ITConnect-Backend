@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
   mot_de_passe  VARCHAR(255)  NOT NULL,
   role          ENUM('particulier','entreprise','professionnel','admin') NOT NULL DEFAULT 'particulier',
   ville         VARCHAR(100)  DEFAULT NULL,
+  consent_at      DATETIME      NULL,
+  consent_version VARCHAR(20)   NULL,
   created_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -70,6 +72,8 @@ CREATE TABLE IF NOT EXISTS avis (
   FOREIGN KEY (professionnel_id) REFERENCES professionnels(id)  ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+
 -- ============================================================
 -- INSERTION DES DONNÉES FICTIVES
 -- Mots de passe : tous hashés avec bcrypt pour "Test1234!"
@@ -106,7 +110,7 @@ INSERT INTO utilisateurs (prenom, nom, email, mot_de_passe, role, ville) VALUES
 
 -- ── Profils professionnels ────────────────────────────────────
 -- Les IDs correspondent aux utilisateurs insérés ci-dessus
--- user_id 2 = Karim, 3 = Amélie, 4 = Thomas, 5 = Lucie, 6 = Romain, 7 = Nina, 8 = Youssef
+-- user_id 2 = Larry, 3 = Amélie, 4 = Thomas, 5 = Lucie, 6 = Romain, 7 = Nina, 8 = Thomas
 
 INSERT INTO professionnels (user_id, specialite, bio, ville, tarif, experience, competences, disponible, note_moyenne, nombre_avis, nombre_missions) VALUES
 
@@ -154,12 +158,12 @@ INSERT INTO professionnels (user_id, specialite, bio, ville, tarif, experience, 
 
 -- ── Demandes fictives ─────────────────────────────────────────
 -- client_id 13 = Claire, 14 = Jean-Paul, 15 = Manon, 16 = Antoine, 17 = Isabelle
--- professionnel_id 1 = Karim, 2 = Amélie, 3 = Thomas, 4 = Lucie, 5 = Romain, 6 = Nina, 7 = Youssef
+-- professionnel_id 1 = Larry, 2 = Amélie, 3 = Thomas, 4 = Lucie, 5 = Romain, 6 = Nina, 7 = Thomas
 
 INSERT INTO demandes (client_id, professionnel_id, objet, message, statut) VALUES
 
 (13, 1, 'Configuration réseau Wi-Fi',
- 'Bonjour Karim, mon réseau Wi-Fi ne fonctionne plus depuis une mise à jour de ma box. J\'aurais besoin d\'une intervention rapide pour configurer le routeur et vérifier les connexions dans toute la maison.',
+ 'Bonjour Larry, mon réseau Wi-Fi ne fonctionne plus depuis une mise à jour de ma box. J\'aurais besoin d\'une intervention rapide pour configurer le routeur et vérifier les connexions dans toute la maison.',
  'Terminée'),
 
 (9, 4, 'Maintenance parc informatique',
@@ -175,7 +179,7 @@ INSERT INTO demandes (client_id, professionnel_id, objet, message, statut) VALUE
  'En attente'),
 
 (16, 1, 'Récupération de données',
- 'Bonjour Karim, mon disque dur externe semble défaillant et je n\'arrive plus à accéder à mes photos de famille. Est-ce que vous pouvez tenter une récupération de données ?',
+ 'Bonjour Larry, mon disque dur externe semble défaillant et je n\'arrive plus à accéder à mes photos de famille. Est-ce que vous pouvez tenter une récupération de données ?',
  'En cours'),
 
 (17, 4, 'Installation NAS familial',
@@ -185,7 +189,7 @@ INSERT INTO demandes (client_id, professionnel_id, objet, message, statut) VALUE
 -- ── Avis fictifs ──────────────────────────────────────────────
 INSERT INTO avis (client_id, professionnel_id, note, texte) VALUES
 
-(13, 1, 5, 'Karim a configuré mon réseau en moins d\'une heure. Service impeccable, je recommande vivement !'),
+(13, 1, 5, 'Larry a configuré mon réseau en moins d\'une heure. Service impeccable, je recommande vivement !'),
 (9,  4, 5, 'Lucie gère notre parc de 40 postes avec une efficacité remarquable. Partenaire de confiance depuis 2 ans.'),
 (15, 2, 4, 'Amélie a créé mon site vitrine en 3 semaines. Design moderne et livraison dans les délais.'),
 (16, 1, 5, 'Très professionnel, explique bien ce qu\'il fait. Mon réseau est enfin stable après des mois de problèmes.'),

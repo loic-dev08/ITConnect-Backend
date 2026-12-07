@@ -8,6 +8,9 @@ const ROLES_AUTORISES = ['particulier', 'entreprise', 'professionnel']
 // Même règle que le formulaire front : 8 caractères min., 1 majuscule, 1 chiffre
 const REGEX_MOT_DE_PASSE = /^(?=.*[A-Z])(?=.*\d).{8,}$/
 
+// À changer à chaque modification de la politique de confidentialité
+const CONSENT_VERSION = '2026-12-07'
+
 function genererToken(userId) {
   return jwt.sign({ id: userId }, process.env.JWT_SECRET,
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' })
