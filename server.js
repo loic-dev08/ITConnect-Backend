@@ -1,6 +1,8 @@
 require('dotenv').config()
 const express        = require('express')
 const cors           = require('cors')
+const helmet         = require('helmet')
+const { rateLimit }  = require('express-rate-limit')
 const { connectDB, sequelize } = require('./config/database')
 const gestionErreurs = require('./middlewares/erreurs')
 
@@ -14,6 +16,25 @@ const entreprisesRoutes = require('./routes/entreprises')
 const app  = express()
 const PORT = process.env.PORT || 3000
 
+// ── Limiteurs de requêtes (anti brute force) ──
+const loginLimiter = rateLimit({
+  windowMs:        15 * 60 * 1000, // 15 minutes
+  limit:           5,              // 5 tentatives max par IP
+  standardHeaders: 'draft-7',
+  legacyHeaders:   false,
+  message: { message: 'Trop de tentatives de connexion, réessayez dans 15 minutes.' },
+})
+
+const apiLimiter = rateLimit({
+  windowMs:        15 * 60 * 1000,
+  limit:           100,
+  standardHeaders: 'draft-7',
+  legacyHeaders:   false,
+  message: { message: 'Trop de requêtes, réessayez plus tard.' },
+})
+
+app.use(helmet())
+
 app.use(cors({
   origin:      process.env.FRONTEND_URL || 'http://localhost:5173',
   credentials: true,
@@ -26,6 +47,11 @@ app.use((req, res, next) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
   next()
 })
+
+// Le limiteur de connexion doit venir avant le limiteur global
+app.use('/api/auth/connexion', loginLimiter, { skipSuccessfulRequests: true })
+
+app.use('/api', apiLimiter)
 
 app.use('/api/auth',           authRoutes)
 app.use('/api/professionnels', professionnelsRoutes)
