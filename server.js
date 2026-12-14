@@ -12,6 +12,7 @@ const authRoutes           = require('./routes/auth')
 const professionnelsRoutes = require('./routes/professionnels')
 const demandesRoutes       = require('./routes/demandes')
 const entreprisesRoutes = require('./routes/entreprises')
+const adminRoutes = require('./routes/admin')
 
 const app  = express()
 const PORT = process.env.PORT || 3000
@@ -58,6 +59,7 @@ app.use('/api/auth',           authRoutes)
 app.use('/api/professionnels', professionnelsRoutes)
 app.use('/api/demandes',       demandesRoutes)
 app.use('/api/entreprises', entreprisesRoutes)
+app.use('/api/admin', adminRoutes)
 
 app.get('/', (req, res) => {
   res.json({ message: '🚀 API ITConnect opérationnelle', version: '1.0.0' })
