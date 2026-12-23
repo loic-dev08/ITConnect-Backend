@@ -23,6 +23,7 @@ const loginLimiter = rateLimit({
   limit:           5,              // 5 tentatives max par IP
   standardHeaders: 'draft-7',
   legacyHeaders:   false,
+  skipSuccessfulRequests: true,
   message: { message: 'Trop de tentatives de connexion, réessayez dans 15 minutes.' },
 })
 
@@ -31,6 +32,7 @@ const apiLimiter = rateLimit({
   limit:           100,
   standardHeaders: 'draft-7',
   legacyHeaders:   false,
+  skipSuccessfulRequests: true,
   message: { message: 'Trop de requêtes, réessayez plus tard.' },
 })
 
